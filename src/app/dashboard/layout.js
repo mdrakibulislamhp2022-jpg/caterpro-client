@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+
+export default async function DashboardLayout({ children }) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/login");
+  const links = [["/dashboard", "Overview"]];
+  if (session.user.role === "manager") links.push(["/dashboard/manager/packages", "My Packages"]);
+
+  return (
+    <div className="flex min-h-screen flex-col md:flex-row">
+      <aside className="bg-green-950 p-4 text-white md:w-60">
+        <p className="font-bold">{session.user.name}</p>
+        <p className="mb-4 text-sm capitalize text-amber-300">{session.user.role}</p>
+        <nav className="flex gap-4 md:flex-col">
+          {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+      </aside>
+      <main className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
+    </div>
+  );
+}
