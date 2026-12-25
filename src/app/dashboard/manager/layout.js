@@ -7,3 +7,5 @@ export default async function ManagerLayout({ children }) {
   if (session?.user.role !== "manager") redirect("/dashboard");
   return children;
 }
+
+export const instant = false;

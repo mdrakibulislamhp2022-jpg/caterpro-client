@@ -22,3 +22,5 @@ export default async function DashboardLayout({ children }) {
     </div>
   );
 }
+
+export const instant = false;
