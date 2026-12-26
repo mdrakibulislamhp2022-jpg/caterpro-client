@@ -10,6 +10,8 @@ export default async function DashboardLayout({ children }) {
   if (session.user.role === "manager") links.push(["/dashboard/manager/packages", "My Packages"], ["/dashboard/manager/bookings", "Requests"], ["/dashboard/manager/events", "Events"], ["/dashboard/manager/payments", "Payments"]);
   if (session.user.role === "customer") links.push(["/dashboard/customer/bookings", "My Bookings"], ["/dashboard/customer/payments", "Payments"]);
 
+  if (session.user.role === "admin") links.push(["/dashboard/admin", "Statistics"], ["/dashboard/admin/managers", "Managers"], ["/dashboard/admin/customers", "Customers"], ["/dashboard/admin/bookings", "Bookings"], ["/dashboard/admin/transactions", "Transactions"]);
+
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="bg-green-950 p-4 text-white md:w-60">
@@ -25,5 +27,6 @@ export default async function DashboardLayout({ children }) {
 }
 
 export const instant = false;
+
 
 
