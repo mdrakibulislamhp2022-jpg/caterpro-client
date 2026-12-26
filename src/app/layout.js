@@ -1,3 +1,5 @@
+import Footer from "@/components/Footer";
+import ChatBot from "@/components/ChatBot";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
@@ -11,7 +13,11 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Toaster position="top-center" />
+        <Footer />
+        <ChatBot />
       </body>
     </html>
   );
 }
+
+
