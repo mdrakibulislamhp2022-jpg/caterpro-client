@@ -7,7 +7,8 @@ export default async function DashboardLayout({ children }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
   const links = [["/dashboard", "Overview"]];
-  if (session.user.role === "manager") links.push(["/dashboard/manager/packages", "My Packages"]);
+  if (session.user.role === "manager") links.push(["/dashboard/manager/packages", "My Packages"], ["/dashboard/manager/bookings", "Requests"], ["/dashboard/manager/events", "Events"], ["/dashboard/manager/payments", "Payments"]);
+  if (session.user.role === "customer") links.push(["/dashboard/customer/bookings", "My Bookings"], ["/dashboard/customer/payments", "Payments"]);
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
@@ -24,3 +25,5 @@ export default async function DashboardLayout({ children }) {
 }
 
 export const instant = false;
+
+
