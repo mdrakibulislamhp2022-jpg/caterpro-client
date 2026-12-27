@@ -13,7 +13,12 @@ export const auth = betterAuth({
     additionalFields: {
       role: { type: "string", defaultValue: "customer", input: false },
       phone: { type: "string", required: false },
+      businessName: { type: "string", required: false },
+      businessDescription: { type: "string", required: false },
+      address: { type: "string", required: false },
+      businessImage: { type: "string", required: false },
     },
   },
   plugins: [jwt()],
 });
+

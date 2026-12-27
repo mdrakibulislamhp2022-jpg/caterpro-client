@@ -12,6 +12,8 @@ export default async function DashboardLayout({ children }) {
 
   if (session.user.role === "admin") links.push(["/dashboard/admin", "Statistics"], ["/dashboard/admin/managers", "Managers"], ["/dashboard/admin/customers", "Customers"], ["/dashboard/admin/bookings", "Bookings"], ["/dashboard/admin/transactions", "Transactions"]);
 
+  if (session.user.role !== "admin") links.push([`/dashboard/${session.user.role}/profile`, "Profile"]);
+
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="bg-green-950 p-4 text-white md:w-60">
@@ -27,6 +29,7 @@ export default async function DashboardLayout({ children }) {
 }
 
 export const instant = false;
+
 
 
 
