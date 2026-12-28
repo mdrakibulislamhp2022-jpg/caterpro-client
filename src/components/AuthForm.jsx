@@ -34,9 +34,11 @@ export default function AuthForm({ mode }) {
       <input className="input" name="email" type="email" placeholder="Email" required />
       <input className="input" name="password" type="password" placeholder="Password" required />
       <button className="btn" disabled={loading}>{loading ? "Please wait..." : isRegister ? "Register" : "Login"}</button>
+      <button type="button" className="btn" onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" })}>Continue with Google</button>
       <Link href={isRegister ? "/login" : "/register"} className="text-amber-700">
         {isRegister ? "Already have an account? Login" : "New here? Register"}
       </Link>
     </form>
   );
 }
+
