@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
+import ReviewForm from "@/components/ReviewForm";
 
 const next = { confirmed: "preparation", preparation: "in_progress", in_progress: "completed" };
 
@@ -50,6 +51,7 @@ export default function BookingList({ role, events }) {
             <p>Note: {b.requirements || "None"}</p>
             <p>Menu: {b.menu.map((m) => m.name).join(", ")}</p>
           </details>
+          {role === "customer" && b.status === "completed" && <ReviewForm id={b._id} />}
           <div className="mt-3 flex gap-3">
             {role === "customer" && b.status === "completed" && b.paymentStatus !== "paid" && <button className="btn" onClick={() => pay(b._id)}>Pay now</button>}
             {role === "customer" && b.status === "pending" && <button className="text-red-700" onClick={() => change(b._id, "cancelled")}>Cancel booking</button>}
@@ -66,4 +68,5 @@ export default function BookingList({ role, events }) {
     </div>
   );
 }
+
 

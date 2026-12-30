@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { api } from "@/lib/api";
+import Testimonials from "@/components/Testimonials";
 import PackageCard from "@/components/PackageCard";
 
 const steps = ["Explore catering packages", "Submit your event requirements", "Get your booking confirmed", "Enjoy your event"];
@@ -61,6 +62,7 @@ export default function Home() {
           {reasons.map((r) => <div key={r} className="rounded-2xl border border-amber-700 p-4 font-semibold">{r}</div>)}
         </div>
       </Section>
+      <Testimonials />
       <Section title="Grow your catering business">
         <p className="mb-4">Join CaterPro and manage packages, bookings and events in one place.</p>
         <Link href="/contact" className="btn">Join as a Partner</Link>
@@ -68,3 +70,4 @@ export default function Home() {
     </main>
   );
 }
+
