@@ -2,11 +2,12 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
+import Link from "next/link";
 import ReviewForm from "@/components/ReviewForm";
 
 const next = { confirmed: "preparation", preparation: "in_progress", in_progress: "completed" };
 
-export default function BookingList({ role, events }) {
+export default function BookingList({ role, events, id }) {
   const [items, setItems] = useState(null);
   const load = () => api("/api/bookings", { secure: true }).then(setItems).catch((e) => { setItems([]); toast.error(e.message); });
   useEffect(() => { load(); }, []);
@@ -33,7 +34,7 @@ export default function BookingList({ role, events }) {
   }
 
   if (!items) return <p className="animate-pulse">Loading...</p>;
-  const list = events ? items.filter((b) => ["confirmed", "preparation", "in_progress", "completed"].includes(b.status)) : items;
+  const list = id ? items.filter((b) => b._id === id) : events ? items.filter((b) => ["confirmed", "preparation", "in_progress", "completed"].includes(b.status)) : items;
   if (!list.length) return <p>No bookings yet.</p>;
 
   return (
@@ -41,6 +42,18 @@ export default function BookingList({ role, events }) {
       {list.map((b) => (
         <div key={b._id} className="rounded-2xl bg-white p-4 shadow">
           <h3 className="font-bold">{b.packageName}</h3>
+          {!id && role === "customer" && <Link className="text-amber-700 underline" href={`/dashboard/customer/bookings/${b._id}`}>View booking details</Link>}
+          {id && (
+            <div className="my-3">
+              <div className="flex flex-wrap gap-2">
+                {["pending", "confirmed", "preparation", "in_progress", "completed"].map((s) => <span key={s} className={`rounded-full px-3 py-1 text-sm ${b.status === s ? "bg-green-900 text-white" : "bg-stone-100"}`}>{s.replace("_", " ")}</span>)}
+              </div>
+              <h4 className="mt-3 font-bold">Included menu</h4>
+              {b.menu.map((m, i) => <p key={i}>{m.name} ({m.category}): {m.description}</p>)}
+              <p className="mt-2">Transaction ID: {b.paidTranId || "Not paid yet"}</p>
+              <Link className="text-amber-700 underline" href={`/packages/${b.packageId}`}>View package</Link>
+            </div>
+          )}
           <p>{b.customerName} | {b.eventType}</p>
           <p>{new Date(b.eventDate).toLocaleString()} | {b.location}</p>
           <p>{b.guests} guests x {b.price} = <b>{b.total} BDT</b></p>
@@ -68,5 +81,6 @@ export default function BookingList({ role, events }) {
     </div>
   );
 }
+
 
 
