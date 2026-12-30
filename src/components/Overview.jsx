@@ -20,7 +20,7 @@ export default function Overview({ role }) {
   const money = `${paid.reduce((t, p) => t + p.amount, 0)} BDT`;
   const common = { "Total bookings": data.bookings.length, Pending: count("pending"), Confirmed: count("confirmed", "preparation", "in_progress"), Completed: count("completed") };
   const cards = role === "manager"
-    ? { Packages: data.packages.length, ...common, Revenue: money, "Successful transactions": paid.length, "Awaiting payment": data.bookings.filter((b) => b.status === "completed" && b.paymentStatus !== "paid").length }
+    ? { Packages: data.packages.length, ...common, Revenue: money, "Successful transactions": paid.length, "Awaiting payment": data.bookings.filter((b) => b.status === "completed" && b.paymentStatus === "pending").length }
     : { ...common, "Total paid": money };
 
   return (
@@ -36,3 +36,4 @@ export default function Overview({ role }) {
     </div>
   );
 }
+

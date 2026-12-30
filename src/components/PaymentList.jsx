@@ -16,7 +16,7 @@ export default function PaymentList({ role }) {
 
   if (!data) return <p className="animate-pulse">Loading...</p>;
   const paid = data.payments.filter((p) => p.status === "paid" && !p.needsRefund);
-  const due = data.bookings.filter((b) => b.status === "completed" && b.paymentStatus !== "paid");
+  const due = data.bookings.filter((b) => b.status === "completed" && b.paymentStatus === "pending");
   const sum = (list, key) => list.reduce((total, x) => total + x[key], 0);
   const cards = [[role === "manager" ? "Revenue received" : "Total paid", `${sum(paid, "amount")} BDT`], ["Successful transactions", paid.length], ["Awaiting payment", `${sum(due, "total")} BDT`]];
 
@@ -49,3 +49,4 @@ export default function PaymentList({ role }) {
     </div>
   );
 }
+

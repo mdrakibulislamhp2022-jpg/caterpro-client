@@ -8,7 +8,7 @@ const messages = { confirmed: "was accepted", rejected: "was rejected", complete
 export default function Notifier() {
   useEffect(() => {
     api("/api/bookings", { secure: true }).then((items) => {
-      items.filter((b) => messages[b.status] && b.paymentStatus !== "paid").forEach((b) => {
+      items.filter((b) => messages[b.status] && b.paymentStatus === "pending").forEach((b) => {
         const key = `seen:${b._id}:${b.status}`;
         try {
           if (localStorage.getItem(key)) return;
@@ -20,3 +20,4 @@ export default function Notifier() {
   }, []);
   return null;
 }
+

@@ -66,7 +66,8 @@ export default function BookingList({ role, events, id }) {
           </details>
           {role === "customer" && b.status === "completed" && <ReviewForm id={b._id} />}
           <div className="mt-3 flex gap-3">
-            {role === "customer" && b.status === "completed" && b.paymentStatus !== "paid" && <button className="btn" onClick={() => pay(b._id)}>Pay now</button>}
+            {id && role === "customer" && <button className="text-amber-700" onClick={async () => { const text = prompt("Describe the issue"); if (!text) return; try { await api(`/api/bookings/${b._id}/issue`, { method: "POST", body: { text }, secure: true }); toast.success("Issue reported"); } catch (e) { toast.error(e.message); } }}>Report issue</button>}
+            {role === "customer" && b.status === "completed" && b.paymentStatus === "pending" && <button className="btn" onClick={() => pay(b._id)}>Pay now</button>}
             {role === "customer" && b.status === "pending" && <button className="text-red-700" onClick={() => change(b._id, "cancelled")}>Cancel booking</button>}
             {role === "manager" && b.status === "pending" && (
               <>
@@ -81,6 +82,8 @@ export default function BookingList({ role, events, id }) {
     </div>
   );
 }
+
+
 
 
 

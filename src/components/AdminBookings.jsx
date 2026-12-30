@@ -11,6 +11,16 @@ export default function AdminBookings() {
       .then(([bookings, managers]) => setData({ bookings, managers }))
       .catch((e) => setError(e.message));
   }, []);
+  async function act(id, action) {
+    if (!confirm("Are you sure?")) return;
+    try {
+      await api(`/api/admin/bookings/${id}`, { method: "PATCH", body: { action }, secure: true });
+      window.location.reload();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
   if (error) return <p className="text-red-700">{error}</p>;
   if (!data) return <p className="animate-pulse">Loading...</p>;
 
@@ -36,7 +46,7 @@ export default function AdminBookings() {
         {select("manager", "All managers", data.managers.map((m) => [m._id, m.name]))}
         <input className="input" type="date" value={f.date} onChange={set("date")} />
         {select("status", "All statuses", ["pending", "confirmed", "preparation", "in_progress", "completed", "rejected", "cancelled"].map((s) => [s, s]))}
-        {select("payment", "All payments", [["pending", "pending"], ["paid", "paid"]])}
+        {select("payment", "All payments", [["pending", "pending"], ["paid", "paid"], ["refunded", "refunded"]])}
       </div>
       {!list.length && <p>No bookings found.</p>}
       {list.map((b) => (
@@ -46,8 +56,15 @@ export default function AdminBookings() {
           <p>{b.guests} guests x {b.price} = {b.total} BDT</p>
           <p>Phone: {b.phone} | Note: {b.requirements || "None"}</p>
           <p>Menu: {b.menu.map((m) => m.name).join(", ")}</p>
+          {b.issue && <p className="text-red-700">Reported issue: {b.issue}</p>}
+          <div className="mt-2 flex gap-3">
+            {b.issue && <button className="btn" onClick={() => act(b._id, "resolve")}>Resolve issue</button>}
+            {b.paymentStatus === "pending" && b.status !== "cancelled" && <button className="text-red-700" onClick={() => act(b._id, "cancel")}>Cancel as fraudulent</button>}
+            {b.paymentStatus === "paid" && <button className="text-red-700" onClick={() => act(b._id, "refund")}>Mark refunded</button>}
+          </div>
         </details>
       ))}
     </div>
   );
 }
+
