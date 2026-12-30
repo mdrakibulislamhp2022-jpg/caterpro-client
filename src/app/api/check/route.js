@@ -1,12 +1,11 @@
 import { auth } from "@/lib/auth";
 
 export async function GET(request) {
-  const headers = request.headers;
+  const keys = { id: Boolean(process.env.GOOGLE_CLIENT_ID), secret: Boolean(process.env.GOOGLE_CLIENT_SECRET), url: process.env.BETTER_AUTH_URL };
   try {
-    const session = await auth.api.getSession({ headers });
-    return Response.json({ ok: true, role: session?.user.role || "not logged in" });
+    const result = await auth.api.signInSocial({ body: { provider: "google", callbackURL: "/dashboard" }, headers: request.headers });
+    return Response.json({ ...keys, ok: Boolean(result.url) });
   } catch (e) {
-    const hide = (text) => String(text || "").replace(/\/\/[^@\s]+@/g, "//***@");
-    return Response.json({ name: e.name, message: hide(e.message), cause: hide(e.cause?.message) });
+    return Response.json({ ...keys, error: e.body?.message || e.message });
   }
 }
